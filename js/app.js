@@ -1,10 +1,10 @@
-/* Portfolio interactions: jQuery events, Bootstrap modals, and browser-local demos. */
+/* Portfolio interactions: jQuery events, Bootstrap modals, and project details. */
 'use strict';
 
 $(function () {
   const storage = {
     get(key, fallback) { try { return localStorage.getItem(key) || fallback; } catch (_) { return fallback; } },
-    set(key, value) { try { localStorage.setItem(key, value); } catch (_) { /* The demos still work in memory. */ } }
+    set(key, value) { try { localStorage.setItem(key, value); } catch (_) { /* Theme switching still works for the current page. */ } }
   };
   const $root = $(document.documentElement);
   const $themeButton = $('#theme-toggle');
@@ -104,119 +104,198 @@ $(function () {
     activateNode($network, $nodes.eq((current + 1) % $nodes.length).attr('data-node'));
   });
 
+  // Project details are sourced from the supplied coursework files and workflow screenshot.
   const projects = {
-    neural: {
-      title: 'Neural playground', category: 'Artificial intelligence',
-      description: 'Explore a small neural network diagram. Select an input, hidden, or output node to highlight the connections touching it. This is an educational illustration, with no trained model or predictions.',
-      tech: ['JavaScript', 'SVG', 'Keyboard accessible'], note: 'A frontend portfolio demo. The connections are illustrative.'
-    },
-    planner: {
-      title: 'Study planner', category: 'Web development',
-      description: 'Add a task, mark it complete, or remove it when your plans change. Tasks are saved in this browser when local storage is available.',
-      tech: ['HTML5', 'CSS3', 'jQuery', 'Local storage'], note: 'Tasks stay on this browser and device.'
-    },
-    data: {
-      title: 'Data lens', category: 'Data analysis',
-      description: 'Explore an illustrative seven-day study log. Switch between study time and completed tasks to compare the chart, totals, and averages.',
-      tech: ['JavaScript', 'Descriptive statistics', 'Accessible table'], note: 'Sample data created for this demo; not personal activity records.'
-    },
-    portfolio: {
-      title: 'My personal portfolio', category: 'Web development',
-      description: 'This website brings a student profile and four interactive project examples together. The profile and contact information are based on the supplied CV. The demos were created for this portfolio.',
-      tech: ['HTML5', 'CSS3', 'Bootstrap 5', 'JavaScript', 'jQuery'], note: 'A static website. Contact messages are sent using your email app.'
-    }
-  };
+  "iris": {
+    "key": "iris",
+    "category": "ml",
+    "category_name": "Machine learning",
+    "title": "Iris species classification",
+    "description": "A supervised machine learning project that predicts iris flower species from four measurements using a K-nearest neighbors classifier.",
+    "tags": [
+      "Python",
+      "scikit-learn",
+      "KNN",
+      "Jupyter"
+    ],
+    "image": "iris-scatter.png",
+    "alt": "Scatter matrix of the iris training data from the notebook",
+    "cover": "iris",
+    "chip": "97% test accuracy",
+    "note": "Saved notebook result: 0.97 test accuracy (rounded). The notebook is downloadable; the model runs in Python, not in this website.",
+    "metrics": [
+      [
+        "150",
+        "Samples"
+      ],
+      [
+        "4",
+        "Features"
+      ],
+      [
+        "97%",
+        "Test accuracy"
+      ]
+    ],
+    "detail": "The notebook loads the Iris dataset, explores feature distributions, splits the data into 112 training and 38 testing samples, trains a KNN model with one neighbor, and evaluates predictions with accuracy and a confusion matrix.",
+    "features": [
+      "Three species: setosa, versicolor and virginica",
+      "Four sepal and petal measurements",
+      "Training/test split with random_state=0",
+      "KNN classification, example prediction and confusion matrix"
+    ],
+    "preview": "iris-confusion.png",
+    "preview_alt": "Actual confusion matrix from the notebook",
+    "preview_caption": "Saved evaluation plot from the original notebook.",
+    "download": "iris-classification.ipynb",
+    "download_label": "Download Jupyter notebook"
+  },
+  "whatsapp": {
+    "key": "whatsapp",
+    "category": "ai",
+    "category_name": "AI & automation",
+    "title": "AI WhatsApp customer assistant",
+    "description": "An n8n workflow designed to route customer inquiries by intent and generate contextual WhatsApp responses with an AI agent.",
+    "tags": [
+      "n8n",
+      "WhatsApp",
+      "OpenAI",
+      "Google Docs"
+    ],
+    "image": "whatsapp-workflow.png",
+    "alt": "Uploaded n8n workflow screenshot showing WhatsApp triggers, intent routing and an AI agent",
+    "cover": "whatsapp",
+    "chip": "Workflow project",
+    "note": "Workflow screenshot provided. Credentials and live execution have not been verified; this portfolio does not send WhatsApp messages.",
+    "metrics": [
+      [
+        "3",
+        "Intent routes"
+      ],
+      [
+        "AI",
+        "Response agent"
+      ],
+      [
+        "n8n",
+        "Workflow"
+      ]
+    ],
+    "detail": "The workflow receives WhatsApp messages, parses message data, classifies intent and routes product inquiries, contact requests, or fallback messages. It builds a system prompt for an AI agent linked to an OpenAI chat model, conversation memory and a Google Docs product catalog, then formats the response for WhatsApp.",
+    "features": [
+      "WhatsApp message trigger and parsing",
+      "Intent classification and three routing branches",
+      "AI agent with conversation memory and product catalog tool",
+      "Formatted response via WhatsApp template node"
+    ],
+    "preview": "whatsapp-workflow.png",
+    "preview_alt": "Actual n8n workflow screenshot",
+    "preview_caption": "Original workflow screenshot. Warning indicators are visible on some nodes.",
+    "download": null
+  },
+  "school": {
+    "key": "school",
+    "category": "db",
+    "category_name": "Databases",
+    "title": "Future Smart School database",
+    "description": "A relational school database for student records, teachers, subjects, schedules, grades, attendance and payments.",
+    "tags": [
+      "SQL Server",
+      "T-SQL",
+      "Relational DB",
+      "Joins"
+    ],
+    "image": "school-schema.svg",
+    "alt": "Illustrated inventory of the eight database tables",
+    "cover": "school",
+    "chip": "8 relational tables",
+    "note": "Source: supplied SQL script. Only the schema is shared publicly; personal sample records and phone numbers are omitted.",
+    "metrics": [
+      [
+        "8",
+        "Tables"
+      ],
+      [
+        "32",
+        "Student rows"
+      ],
+      [
+        "1",
+        "Reporting view"
+      ]
+    ],
+    "detail": "The SQL script defines primary and foreign keys and includes queries for class sizes, attendance, grade analysis, semester fees, teacher schedules and net salary. It also defines a School_Summary reporting view.",
+    "features": [
+      "Eight tables: Classes, Students, Teachers, Subjects, Schedule, Grades, Attendance and Payments",
+      "Primary and foreign keys for related records",
+      "JOIN, GROUP BY, HAVING, subqueries and CASE",
+      "School_Summary view for student counts and collected fees"
+    ],
+    "preview": "school-schema.svg",
+    "preview_alt": "Table inventory of the school database",
+    "preview_caption": "Illustrated table inventory based on the supplied schema.",
+    "download": "school-schema.sql",
+    "download_label": "Download SQL schema (no personal records)"
+  },
+  "network": {
+    "key": "network",
+    "category": "network",
+    "category_name": "Computer networks",
+    "title": "Cisco Packet Tracer network",
+    "description": "A computer networking coursework project submitted as a Cisco Packet Tracer simulation file.",
+    "tags": [
+      "Cisco Packet Tracer",
+      "Networking",
+      "Simulation"
+    ],
+    "image": "network-concept.svg",
+    "alt": "Conceptual diagram of a network, not the actual topology",
+    "cover": "network",
+    "chip": "Network simulation",
+    "note": "The original .pkt file was supplied, but its topology could not be verified here. The diagram is conceptual, not a screenshot of the project.",
+    "metrics": [],
+    "detail": "The project is provided in the native Cisco Packet Tracer .pkt format. Packet Tracer is used to build and test network topologies and device configurations in a simulation environment. The actual devices, IP addresses and connectivity require opening the file in Packet Tracer.",
+    "features": [
+      "Native Packet Tracer project file",
+      "Network topology and simulation coursework",
+      "Open in Cisco Packet Tracer for configuration inspection and testing"
+    ],
+    "preview": "network-concept.svg",
+    "preview_alt": "Conceptual network diagram",
+    "preview_caption": "Conceptual network illustration only; not the actual topology.",
+    "download": null
+  }
+};
   const modalElement = document.getElementById('project-modal');
   const projectModal = new bootstrap.Modal(modalElement);
   let modalTrigger = null;
-  let tasks;
-  try { tasks = JSON.parse(storage.get('sultan-study-tasks', 'null')); } catch (_) { tasks = null; }
-  if (!Array.isArray(tasks)) tasks = [{ id: 'sample-1', text: 'Review Python notes', done: true }, { id: 'sample-2', text: 'Build something useful', done: false }, { id: 'sample-3', text: 'Explore a new idea', done: false }];
-  tasks = tasks.filter(t => t && typeof t.id === 'string' && typeof t.text === 'string' && t.text.trim()).slice(0, 100).map(t => ({ id: t.id, text: t.text.slice(0, 100), done: !!t.done }));
-  function saveTasks() { storage.set('sultan-study-tasks', JSON.stringify(tasks)); }
-  function renderTasks() {
-    const $list = $('#planner-list').empty();
-    tasks.forEach(function (task) {
-      const $li = $('<li>').toggleClass('completed', task.done);
-      const $label = $('<label>');
-      const $checkbox = $('<input>', { type: 'checkbox', 'data-task': task.id }).prop('checked', task.done);
-      $label.append($checkbox, $('<span>', { class: 'task-name', text: task.text }));
-      $li.append($label, $('<button>', { type: 'button', class: 'delete-task', 'data-delete': task.id, 'aria-label': 'Delete task: ' + task.text, text: '×' }));
-      $list.append($li);
-    });
-    $('#planner-progress').text(tasks.filter(t => t.done).length + ' of ' + tasks.length + ' completed');
-    if (!tasks.length) $list.append($('<li>', { class: 'planner-empty', text: 'A fresh start. Add your first study task above.' }));
-  }
-  $(document).on('submit', '#planner-form', function (event) {
-    event.preventDefault();
-    const $input = $('#new-task');
-    const text = $input.val().trim();
-    if (!text) { $input[0].setCustomValidity('Enter a task before adding it.'); $input[0].reportValidity(); return; }
-    if (tasks.length >= 100) { $('#planner-status').text('Your planner has 100 tasks. Remove a task before adding another.'); return; }
-    tasks.push({ id: 'task-' + Date.now() + '-' + Math.random().toString(36).slice(2, 7), text: text.slice(0, 100), done: false });
-    saveTasks(); renderTasks(); $input.val('').trigger('focus'); $('#planner-status').text('Task added: ' + text);
-  });
-  $(document).on('input', '#new-task', function () { this.setCustomValidity(''); });
-  $(document).on('change', '[data-task]', function () {
-    const task = tasks.find(t => t.id === this.dataset.task);
-    if (task) {
-      task.done = this.checked; saveTasks();
-      $(this).closest('li').toggleClass('completed', task.done);
-      $('#planner-progress').text(tasks.filter(t => t.done).length + ' of ' + tasks.length + ' completed');
-      $('#planner-status').text(task.text + (task.done ? ' marked complete.' : ' marked incomplete.'));
-    }
-  });
-  $(document).on('click', '[data-delete]', function () {
-    const id = this.dataset.delete;
-    const index = tasks.findIndex(t => t.id === id);
-    if (index === -1) return;
-    const removed = tasks.splice(index, 1)[0]; saveTasks(); renderTasks();
-    const $next = $('#planner-list [data-delete]').eq(Math.min(index, tasks.length - 1));
-    ($next.length ? $next : $('#new-task')).trigger('focus'); $('#planner-status').text('Task deleted: ' + removed.text);
-  });
-
-  const days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
-  const datasets = { minutes: { label: 'Study time', unit: 'minutes', values: [45, 75, 60, 100, 70, 120, 90] }, tasks: { label: 'Completed tasks', unit: 'tasks', values: [2, 3, 2, 5, 3, 6, 4] } };
-  function renderChart(key) {
-    const dataset = datasets[key];
-    const total = dataset.values.reduce((sum, value) => sum + value, 0);
-    const max = Math.max(...dataset.values);
-    const average = (total / dataset.values.length).toFixed(1);
-    $('#data-stat').empty().append($('<strong>', { text: total }), document.createTextNode(' ' + dataset.unit + ' total · ' + average + ' per day'));
-    const $chart = $('#data-chart').empty();
-    dataset.values.forEach(function (value, index) {
-      const $column = $('<div>', { class: 'chart-column' });
-      $column.append($('<span>', { class: 'chart-value', text: value }), $('<span>', { class: 'chart-bar', title: days[index] + ': ' + value + ' ' + dataset.unit }).css('--bar', value / max * 78 + '%'));
-      $chart.append($column);
-    });
-    $('#data-chart').attr('aria-label', dataset.label + ' for Monday through Sunday. Values are available in the table below.');
-    $('#data-table-body').empty();
-    days.forEach(function (day, index) { $('#data-table-body').append($('<tr>').append($('<th>', { scope: 'row', text: day }), $('<td>', { text: dataset.values[index] }))); });
-    $('#data-table-value-heading').text(dataset.label + ' (' + dataset.unit + ')');
-    $('[data-metric]').each(function () { $(this).toggleClass('active', this.dataset.metric === key).attr('aria-pressed', String(this.dataset.metric === key)); });
-    $('#data-status').text(dataset.label + '. Total: ' + total + ' ' + dataset.unit + '. Daily average: ' + average + '.');
-  }
-  $(document).on('click', '[data-metric]', function () { renderChart(this.dataset.metric); });
-
   $('[data-project]').on('click', function () {
     modalTrigger = this;
-    const key = this.dataset.project;
-    const project = projects[key];
-    $('#modal-title').text(project.title); $('#modal-category').text(project.category); $('#modal-description').text(project.description); $('#demo-note').text(project.note);
-    $('#modal-tech').empty(); project.tech.forEach(tag => $('#modal-tech').append($('<span>', { text: tag })));
+    const project = projects[this.dataset.project];
+    if (!project) return;
+    $('#modal-title').text(project.title);
+    $('#modal-category').text(project.category_name);
+    $('#modal-description').text(project.description);
+    $('#demo-note').text(project.note);
+    $('#modal-tech').empty();
+    project.tags.forEach(tag => $('#modal-tech').append($('<span>', { text: tag })));
     const $demo = $('#modal-demo').empty();
-    if (key === 'neural') {
-      $demo.html('<div class="neural-playground modal-network"><div class="playground-top"><span>Follow a connection</span><span class="interactive-label">Interactive</span></div>' + networkMarkup('modal') + '<div class="playground-bottom"><p>Select a node or use the button.</p><button class="activate-network" type="button">Activate network <span aria-hidden="true">✦</span></button></div><span class="network-status visually-hidden" aria-live="polite"></span></div>');
-      activateNode($demo.find('.neural-playground'), '0-0');
-    } else if (key === 'planner') {
-      $demo.html('<div class="demo-panel"><div class="planner-header"><h3>A little progress, every day.</h3><span class="planner-progress" id="planner-progress"></span></div><form id="planner-form" class="planner-add"><label class="visually-hidden" for="new-task">New study task</label><input class="form-control" id="new-task" maxlength="100" required placeholder="What will you work on?" autocomplete="off"><button class="button button-primary" type="submit">Add task</button></form><ul class="planner-list" id="planner-list"></ul><span class="visually-hidden" id="planner-status" role="status"></span></div>');
-      renderTasks();
-    } else if (key === 'data') {
-      $demo.html('<div class="demo-panel"><div class="data-controls" role="group" aria-label="Choose a data metric"><button type="button" class="filter-button active" data-metric="minutes" aria-pressed="true">Study time</button><button type="button" class="filter-button" data-metric="tasks" aria-pressed="false">Completed tasks</button></div><p class="data-stat" id="data-stat"></p><div class="demo-chart" id="data-chart" role="img"></div><div class="demo-chart-labels" aria-hidden="true">' + days.map(day => '<span>' + day + '</span>').join('') + '</div><details><summary class="mt-4">View data table</summary><table class="table data-table"><caption>Illustrative seven-day study log</caption><thead><tr><th scope="col">Day</th><th scope="col" id="data-table-value-heading"></th></tr></thead><tbody id="data-table-body"></tbody></table></details><span class="visually-hidden" id="data-status" role="status"></span></div>');
-      renderChart('minutes');
-    } else {
-      $demo.html('<div class="demo-panel"><h3>Small details. A complete experience.</h3><p>Try the project filters, switch the color theme, and explore the contact form. The interface responds to your input while remaining usable on a phone and with a keyboard.</p><div class="feature-checks">' + ['Responsive layout', 'Light & dark modes', 'Project filtering', 'Accessible modal windows', 'Real-time validation', 'Local, offline-ready assets'].map(text => '<span><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>' + text + '</span>').join('') + '</div></div>');
+    const $panel = $('<div>', { class: 'demo-panel project-detail-panel' });
+    if (project.metrics.length) {
+      const $metrics = $('<div>', { class: 'project-metrics' });
+      project.metrics.forEach(([value, label]) => $metrics.append($('<div>').append($('<strong>', { text: value }), $('<span>', { text: label }))));
+      $panel.append($metrics);
     }
+    $panel.append($('<h3>', { text: 'Project overview' }), $('<p>', { text: project.detail }));
+    const $features = $('<ul>', { class: 'project-feature-list' });
+    project.features.forEach(feature => $features.append($('<li>', { text: feature })));
+    $panel.append($('<h3>', { text: 'Key components' }), $features);
+    const $figure = $('<figure>', { class: 'project-evidence' });
+    const previewPath = 'assets/projects/' + project.preview;
+    $figure.append($('<a>', { href: previewPath, target: '_blank', rel: 'noopener', 'aria-label': 'Open project visual in a new tab' }).append($('<img>', { src: previewPath, alt: project.preview_alt })), $('<figcaption>', { text: project.preview_caption }));
+    $panel.append($figure);
+    if (project.download) $panel.append($('<a>', { class: 'button button-secondary project-download', href: 'assets/projects/' + project.download, download: project.download, text: project.download_label }));
+    $demo.append($panel);
     projectModal.show();
   });
   modalElement.addEventListener('hidden.bs.modal', function () { $('#modal-demo').empty(); if (modalTrigger && document.contains(modalTrigger)) modalTrigger.focus(); });

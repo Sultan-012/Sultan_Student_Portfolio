@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Meet Sultan Al Jabri, an artificial intelligence student in Mukalla, Yemen. Explore his skills, interactive software demos, and learning journey.">
+  <meta name="description" content="Meet Sultan Al Jabri, an artificial intelligence student in Mukalla, Yemen. Explore his skills, real software projects, and learning journey.">
   <meta name="theme-color" content="#f8faff">
   <title>Sultan Al Jabri | AI Student & Developer</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
@@ -55,7 +55,7 @@
           </div>
           <div class="col-lg-6">
             <div class="neural-playground" id="hero-network">
-              <div class="playground-top"><span class="playground-icon"><svg class="icon"><use href="#i-network"/></svg></span><span>Neural playground</span><span class="interactive-label">Interactive</span></div>
+              <div class="playground-top"><span class="playground-icon"><svg class="icon"><use href="#i-network"/></svg></span><span>Neural playground (illustration)</span><span class="interactive-label">Interactive</span></div>
               <div class="network-stage" id="network-stage"></div>
               <div class="playground-bottom"><p>Big ideas start with a connection.</p><button class="activate-network" type="button">Activate network <span aria-hidden="true">✦</span></button></div>
               <p class="network-instruction">Select a node to explore its connections.</p>
@@ -69,44 +69,43 @@
 
     <section id="projects" class="projects-section section-space" aria-labelledby="projects-title">
       <div class="container">
-        <div class="section-heading"><div><p class="section-kicker">A small collection of ideas in action</p><h2 id="projects-title">The things I’m building.</h2></div><p class="section-description">Interactive portfolio demos inspired by my interests in AI, web development, and data.</p></div>
-        <div class="project-toolbar"><div class="project-filters" role="group" aria-label="Filter projects by specialization"><button class="filter-button active" type="button" data-filter="all" aria-pressed="true">All projects <span>4</span></button><button class="filter-button" type="button" data-filter="ai" aria-pressed="false">Artificial intelligence</button><button class="filter-button" type="button" data-filter="web" aria-pressed="false">Web development</button><button class="filter-button" type="button" data-filter="data" aria-pressed="false">Data analysis</button></div><p class="project-count" id="project-count" role="status">Showing 4 projects</p></div>
+        <div class="section-heading"><div><p class="section-kicker">Selected coursework & practical projects</p><h2 id="projects-title">The things I’m building.</h2></div><p class="section-description">Four coursework and practical projects across machine learning, AI automation, databases, and computer networks.</p></div>
+        <div class="project-toolbar"><div class="project-filters" role="group" aria-label="Filter projects by specialization"><button class="filter-button active" type="button" data-filter="all" aria-pressed="true">All projects <span>4</span></button><button class="filter-button" type="button" data-filter="ml" aria-pressed="false">Machine learning</button><button class="filter-button" type="button" data-filter="ai" aria-pressed="false">AI &amp; automation</button><button class="filter-button" type="button" data-filter="db" aria-pressed="false">Databases</button><button class="filter-button" type="button" data-filter="network" aria-pressed="false">Computer networks</button></div><p class="project-count" id="project-count" role="status">Showing 4 projects</p></div>
         <div class="row g-4 project-grid" id="project-grid">
+          <article class="col-md-6 project-item" data-category="ml">
+            <div class="project-card">
+              <button type="button" class="project-cover real-cover cover-iris" data-project="iris" aria-label="View Iris species classification details">
+                <span class="real-cover-visual"><img src="assets/projects/iris-scatter.png" alt="Scatter matrix of the iris training data from the notebook" loading="lazy"></span>
+                <span class="cover-bottom"><span class="cover-chip">97% test accuracy</span><span class="cover-open">View project <span aria-hidden="true">↗</span></span></span>
+              </button>
+              <div class="project-body"><div class="project-category">Machine learning</div><h3><button type="button" data-project="iris">Iris species classification</button></h3><p>A supervised machine learning project that predicts iris flower species from four measurements using a K-nearest neighbors classifier.</p><div class="project-tags"><span>Python</span><span>scikit-learn</span><span>KNN</span><span>Jupyter</span></div></div>
+            </div>
+          </article>
           <article class="col-md-6 project-item" data-category="ai">
             <div class="project-card">
-              <button type="button" class="project-cover cover-neural" data-project="neural" aria-label="Explore Neural playground">
-                <span class="cover-label">Explore the connections</span>
-                <svg class="neural-cover-art" viewBox="0 0 520 230" fill="none" aria-hidden="true"><g stroke="currentColor" stroke-opacity=".3"><path d="M110 65 260 35 410 85M110 65l150 80 150-60M110 165 260 35m-150 130 150-20 150 40M260 35l150 150M260 145l150-60M110 65l150 150m-150-50 150 50 150-30"/></g><g fill="#d6e2ff"><circle cx="110" cy="65" r="15"/><circle cx="110" cy="165" r="15"/><circle cx="260" cy="35" r="15"/><circle cx="260" cy="145" r="15"/><circle cx="260" cy="215" r="9"/><circle cx="410" cy="85" r="20"/><circle cx="410" cy="185" r="20"/></g><g fill="#fff"><circle cx="110" cy="65" r="5"/><circle cx="260" cy="145" r="5"/><circle cx="410" cy="85" r="7"/></g><path d="m110 65 150 80 150-60" stroke="#9dbdff" stroke-width="3"/></svg>
-                <span class="cover-bottom"><span class="cover-chip">Interactive visualization</span><span class="cover-open">Explore demo</span></span>
+              <button type="button" class="project-cover real-cover cover-whatsapp" data-project="whatsapp" aria-label="View AI WhatsApp customer assistant details">
+                <span class="real-cover-visual"><img src="assets/projects/whatsapp-workflow.png" alt="Uploaded n8n workflow screenshot showing WhatsApp triggers, intent routing and an AI agent" loading="lazy"></span>
+                <span class="cover-bottom"><span class="cover-chip">Workflow project</span><span class="cover-open">View project <span aria-hidden="true">↗</span></span></span>
               </button>
-              <div class="project-body"><div class="project-category">Artificial intelligence</div><h3><button type="button" data-project="neural">Neural playground</button></h3><p>A hands-on way to explore how layers and connections form a neural network.</p><div class="project-tags"><span>JavaScript</span><span>SVG</span><span>AI concepts</span></div></div>
+              <div class="project-body"><div class="project-category">AI &amp; automation</div><h3><button type="button" data-project="whatsapp">AI WhatsApp customer assistant</button></h3><p>An n8n workflow designed to route customer inquiries by intent and generate contextual WhatsApp responses with an AI agent.</p><div class="project-tags"><span>n8n</span><span>WhatsApp</span><span>OpenAI</span><span>Google Docs</span></div></div>
             </div>
           </article>
-          <article class="col-md-6 project-item" data-category="web">
+          <article class="col-md-6 project-item" data-category="db">
             <div class="project-card">
-              <button type="button" class="project-cover cover-planner" data-project="planner" aria-label="Explore Study planner">
-                <span class="mini-window"><span class="mini-window-bar"><span class="mini-dots">● ● ●</span><span>My study space</span></span><span class="mini-planner"><span class="mini-sidebar"><span class="mini-avatar">s.</span><span class="sidebar-line wide"></span><span class="sidebar-line"></span><span class="sidebar-line"></span></span><span class="mini-tasks"><span class="mini-title">A little progress, every day.</span><span class="mini-task"><span class="mini-check checked">✓</span>Review Python notes<span class="mini-pill">Done</span></span><span class="mini-task"><span class="mini-check"></span>Build something useful</span><span class="mini-task"><span class="mini-check"></span>Explore a new idea</span><span class="mini-add">+ Add a new task</span></span></span></span>
-                <span class="cover-bottom"><span class="cover-chip">Browser-based app</span><span class="cover-open">Try the planner</span></span>
+              <button type="button" class="project-cover real-cover cover-school" data-project="school" aria-label="View Future Smart School database details">
+                <span class="real-cover-visual"><img src="assets/projects/school-schema.svg" alt="Illustrated inventory of the eight database tables" loading="lazy"></span>
+                <span class="cover-bottom"><span class="cover-chip">8 relational tables</span><span class="cover-open">View project <span aria-hidden="true">↗</span></span></span>
               </button>
-              <div class="project-body"><div class="project-category">Web development</div><h3><button type="button" data-project="planner">Study planner</button></h3><p>Make space for focused work with a simple checklist that remembers your tasks.</p><div class="project-tags"><span>jQuery</span><span>Local storage</span><span>HTML & CSS</span></div></div>
+              <div class="project-body"><div class="project-category">Databases</div><h3><button type="button" data-project="school">Future Smart School database</button></h3><p>A relational school database for student records, teachers, subjects, schedules, grades, attendance and payments.</p><div class="project-tags"><span>SQL Server</span><span>T-SQL</span><span>Relational DB</span><span>Joins</span></div></div>
             </div>
           </article>
-          <article class="col-md-6 project-item" data-category="data">
+          <article class="col-md-6 project-item" data-category="network">
             <div class="project-card">
-              <button type="button" class="project-cover cover-data" data-project="data" aria-label="Explore Data lens">
-                <span class="data-preview"><span class="data-preview-heading">A week, in focus.<span>Sample study sessions</span></span><span class="preview-chart"><span style="--bar:42%"></span><span style="--bar:68%"></span><span style="--bar:52%"></span><span style="--bar:88%"></span><span style="--bar:60%"></span><span style="--bar:100%"></span><span style="--bar:75%"></span></span><span class="preview-chart-days"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></span></span>
-                <span class="cover-bottom"><span class="cover-chip">Interactive data story</span><span class="cover-open">Explore the data</span></span>
+              <button type="button" class="project-cover real-cover cover-network" data-project="network" aria-label="View Cisco Packet Tracer network details">
+                <span class="real-cover-visual"><img src="assets/projects/network-concept.svg" alt="Conceptual diagram of a network, not the actual topology" loading="lazy"></span>
+                <span class="cover-bottom"><span class="cover-chip">Network simulation</span><span class="cover-open">View project <span aria-hidden="true">↗</span></span></span>
               </button>
-              <div class="project-body"><div class="project-category">Data analysis</div><h3><button type="button" data-project="data">Data lens</button></h3><p>Turn a small sample dataset into clear charts and useful descriptive statistics.</p><div class="project-tags"><span>JavaScript</span><span>Data visualization</span><span>Statistics</span></div></div>
-            </div>
-          </article>
-          <article class="col-md-6 project-item" data-category="web">
-            <div class="project-card">
-              <button type="button" class="project-cover cover-portfolio" data-project="portfolio" aria-label="Read about this portfolio">
-                <span class="portfolio-preview"><span class="portfolio-preview-nav"><span class="brand-mark">s.</span><span>Projects &nbsp; About &nbsp; Skills</span><span class="mini-sun">☼</span></span><span class="portfolio-preview-main"><span><span class="portfolio-preview-greeting">Hello, I’m Sultan</span><span class="portfolio-preview-heading">Thoughtful code.<br>Intelligent ideas.</span><span class="portfolio-preview-lines"></span><span class="portfolio-preview-cta">Explore my projects</span></span><span class="portfolio-preview-network">✦</span></span></span>
-                <span class="cover-bottom"><span class="cover-chip">You’re here</span><span class="cover-open">Behind the build</span></span>
-              </button>
-              <div class="project-body"><div class="project-category">Web development</div><h3><button type="button" data-project="portfolio">My personal portfolio</button></h3><p>A responsive home for my skills and ideas, with thoughtful little interactions.</p><div class="project-tags"><span>Bootstrap 5</span><span>jQuery</span><span>Responsive UI</span></div></div>
+              <div class="project-body"><div class="project-category">Computer networks</div><h3><button type="button" data-project="network">Cisco Packet Tracer network</button></h3><p>A computer networking coursework project submitted as a Cisco Packet Tracer simulation file.</p><div class="project-tags"><span>Cisco Packet Tracer</span><span>Networking</span><span>Simulation</span></div></div>
             </div>
           </article>
         </div>
@@ -128,7 +127,8 @@
     <section id="skills" class="skills-section section-space" aria-labelledby="skills-title">
       <div class="container"><div class="section-heading"><div><p class="section-kicker">My growing toolkit</p><h2 id="skills-title">Skills I put into practice.</h2></div><p class="section-description">A foundation in programming, a curiosity for data, and the willingness to keep learning.</p></div>
         <div class="skill-row"><div class="skill-row-title"><span class="skill-icon"><svg class="icon"><use href="#i-code"/></svg></span><h3>Programming & web</h3></div><p>Building a foundation in code and creating clear, usable web interfaces.</p><div class="skill-chips"><span>Python</span><span>C#</span><span>HTML5</span><span>CSS3</span></div></div>
-        <div class="skill-row"><div class="skill-row-title"><span class="skill-icon"><svg class="icon"><use href="#i-chart"/></svg></span><h3>AI & data exploration</h3></div><p>Exploring notebooks, intelligent tools, and ways to make sense of data.</p><div class="skill-chips"><span>Jupyter Notebook</span><span>Generative AI training</span><span>Prompting</span></div></div>
+        <div class="skill-row"><div class="skill-row-title"><span class="skill-icon"><svg class="icon"><use href="#i-chart"/></svg></span><h3>AI & data exploration</h3></div><p>Exploring notebooks, intelligent tools, and ways to make sense of data.</p><div class="skill-chips"><span>Jupyter Notebook</span><span>scikit-learn</span><span>KNN</span><span>Generative AI training</span><span>Prompting</span></div></div>
+        <div class="skill-row"><div class="skill-row-title"><span class="skill-icon"><svg class="icon"><use href="#i-network"/></svg></span><h3>Automation & systems</h3></div><p>Exploring automated workflows, relational data, and network simulations through practical projects.</p><div class="skill-chips"><span>n8n</span><span>SQL Server</span><span>WhatsApp workflows</span><span>Cisco Packet Tracer</span></div></div>
         <div class="skill-row"><div class="skill-row-title"><span class="skill-icon"><svg class="icon"><use href="#i-network"/></svg></span><h3>How I work</h3></div><p>Working thoughtfully with people, problems, and the time available.</p><div class="skill-chips"><span>Problem solving</span><span>Teamwork</span><span>Self learning</span><span>Communication</span></div></div>
         <p class="currently-learning"><span>Exploring in this portfolio</span> JavaScript, jQuery, Bootstrap 5, and accessible interactions.</p>
       </div>
@@ -150,7 +150,7 @@
   <footer class="site-footer"><div class="container footer-inner"><a href="#home" class="brand"><span class="brand-mark">s.</span><span>Sultan Al Jabri.</span></a><p>Made with curiosity. Built to keep growing.</p><a href="#home" class="back-top">Back to top</a></div></footer>
 
   <div class="modal" id="project-modal" tabindex="-1" aria-labelledby="modal-title" aria-hidden="true"><div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable"><div class="modal-content"><div class="modal-header"><div><p id="modal-category" class="project-category"></p><h2 class="modal-title" id="modal-title"></h2></div><button class="modal-close icon-button" type="button" data-bs-dismiss="modal" aria-label="Close project"><span aria-hidden="true">×</span></button></div><div class="modal-body"><p class="modal-description" id="modal-description"></p><div id="modal-demo"></div><div class="modal-tech" id="modal-tech"></div></div><div class="modal-footer"><span class="demo-note" id="demo-note"></span><button class="button button-secondary" type="button" data-bs-dismiss="modal">Back to projects</button></div></div></div></div>
-  <noscript><div class="noscript-message">Enable JavaScript to use project filtering, interactive demos, theme switching, and the contact form. You can contact Sultan through the email link above.</div></noscript>
+  <noscript><div class="noscript-message">Enable JavaScript to use project filtering, project details, theme switching, and the contact form. You can contact Sultan through the email link above.</div></noscript>
   <script src="assets/vendor/jquery.min.js"></script>
   <script src="assets/vendor/bootstrap.bundle.min.js"></script>
   <script src="js/app.js"></script>
