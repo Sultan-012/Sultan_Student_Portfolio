@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en" data-bs-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Meet Sultan Al Jabri, an artificial intelligence student in Mukalla, Yemen. Explore his skills, interactive software demos, and learning journey.">
+  <meta name="theme-color" content="#f8faff">
+  <title>Sultan Al Jabri | AI Student & Developer</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/vendor/bootstrap.min.css">
+  <link rel="stylesheet" href="assets/fonts/fonts.css">
+  <link rel="stylesheet" href="css/styles.css">
+  <script>
+    try { const theme = localStorage.getItem('sultan-theme'); if (theme === 'dark' || (!theme && matchMedia('(prefers-color-scheme: dark)').matches)) document.documentElement.dataset.bsTheme = 'dark'; } catch (_) {}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.5 14A8.7 8.7 0 0 1 10 3.5 8.8 8.8 0 1 0 20.5 14Z"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M5 16v4h14v-4"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m3 7 9 6 9-6"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+    <symbol id="i-code" viewBox="0 0 24 24"><path d="m8 7-5 5 5 5m8-10 5 5-5 5m-3-14-2 18"/></symbol>
+    <symbol id="i-network" viewBox="0 0 24 24"><circle cx="5" cy="6" r="2"/><circle cx="5" cy="18" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="6" r="2"/><circle cx="19" cy="18" r="2"/><path d="m7 7 3.5 3.5M7 17l3.5-3.5m3-3 3.5-3m-3.5 6.5L17 17"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 3v17h17M8 15v-4m5 4V7m5 8V5"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="m7 3 3 5-3 2a15 15 0 0 0 7 7l2-3 5 3-1 4C10 22 2 14 3 4Z"/></symbol>
+  </svg>
+
+  <header class="site-header">
+    <nav class="container site-nav" aria-label="Main navigation">
+      <a href="#home" class="brand" aria-label="Sultan Al Jabri, home"><span class="brand-mark">s.</span><span>Sultan Al Jabri<span class="brand-period">.</span></span></a>
+      <div class="nav-links" id="nav-links">
+        <a class="nav-item" href="#projects">Projects</a><a class="nav-item" href="#about">About</a><a class="nav-item" href="#skills">Skills</a><a class="nav-item nav-contact" href="#contact">Let’s talk</a>
+      </div>
+      <div class="nav-controls">
+        <button id="theme-toggle" class="icon-button theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false"><svg class="icon moon"><use href="#i-moon"/></svg><svg class="icon sun"><use href="#i-sun"/></svg></button>
+        <button class="icon-button menu-toggle" id="menu-toggle" type="button" aria-controls="nav-links" aria-expanded="false" aria-label="Open navigation"><span></span><span></span></button>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero section-space" id="home" aria-labelledby="hero-title">
+      <div class="container">
+        <div class="row align-items-center g-5">
+          <div class="col-lg-6 hero-copy">
+            <p class="hello">Hello, I’m Sultan <span aria-hidden="true" class="wave">✦</span></p>
+            <h1 id="hero-title">Thoughtful code.<br>Intelligent ideas.</h1>
+            <p class="hero-description">An AI student turning curiosity into practical software. Exploring machine learning, data, and the web—one project at a time.</p>
+            <div class="hero-actions"><a class="button button-primary" href="#projects">Explore my projects</a><a class="button button-quiet" href="assets/Sultan_CV.pdf" download="Sultan_Al_Jabri_CV.pdf"><svg class="icon"><use href="#i-download"/></svg>Download CV</a></div>
+            <div class="hero-meta"><span><svg class="icon"><use href="#i-pin"/></svg>Mukalla, Yemen</span><span class="availability"><span class="availability-dot"></span>Open to internships</span></div>
+          </div>
+          <div class="col-lg-6">
+            <div class="neural-playground" id="hero-network">
+              <div class="playground-top"><span class="playground-icon"><svg class="icon"><use href="#i-network"/></svg></span><span>Neural playground</span><span class="interactive-label">Interactive</span></div>
+              <div class="network-stage" id="network-stage"></div>
+              <div class="playground-bottom"><p>Big ideas start with a connection.</p><button class="activate-network" type="button">Activate network <span aria-hidden="true">✦</span></button></div>
+              <p class="network-instruction">Select a node to explore its connections.</p>
+              <span class="network-status visually-hidden" aria-live="polite"></span>
+            </div>
+          </div>
+        </div>
+        <div class="hero-footnote"><span>Learning by building.</span><span>Python <span class="tiny-separator"></span> C# <span class="tiny-separator"></span> HTML & CSS <span class="tiny-separator"></span> Jupyter</span></div>
+      </div>
+    </section>
+
+    <section id="projects" class="projects-section section-space" aria-labelledby="projects-title">
+      <div class="container">
+        <div class="section-heading"><div><p class="section-kicker">A small collection of ideas in action</p><h2 id="projects-title">The things I’m building.</h2></div><p class="section-description">Interactive portfolio demos inspired by my interests in AI, web development, and data.</p></div>
+        <div class="project-toolbar"><div class="project-filters" role="group" aria-label="Filter projects by specialization"><button class="filter-button active" type="button" data-filter="all" aria-pressed="true">All projects <span>4</span></button><button class="filter-button" type="button" data-filter="ai" aria-pressed="false">Artificial intelligence</button><button class="filter-button" type="button" data-filter="web" aria-pressed="false">Web development</button><button class="filter-button" type="button" data-filter="data" aria-pressed="false">Data analysis</button></div><p class="project-count" id="project-count" role="status">Showing 4 projects</p></div>
+        <div class="row g-4 project-grid" id="project-grid">
+          <article class="col-md-6 project-item" data-category="ai">
+            <div class="project-card">
+              <button type="button" class="project-cover cover-neural" data-project="neural" aria-label="Explore Neural playground">
+                <span class="cover-label">Explore the connections</span>
+                <svg class="neural-cover-art" viewBox="0 0 520 230" fill="none" aria-hidden="true"><g stroke="currentColor" stroke-opacity=".3"><path d="M110 65 260 35 410 85M110 65l150 80 150-60M110 165 260 35m-150 130 150-20 150 40M260 35l150 150M260 145l150-60M110 65l150 150m-150-50 150 50 150-30"/></g><g fill="#d6e2ff"><circle cx="110" cy="65" r="15"/><circle cx="110" cy="165" r="15"/><circle cx="260" cy="35" r="15"/><circle cx="260" cy="145" r="15"/><circle cx="260" cy="215" r="9"/><circle cx="410" cy="85" r="20"/><circle cx="410" cy="185" r="20"/></g><g fill="#fff"><circle cx="110" cy="65" r="5"/><circle cx="260" cy="145" r="5"/><circle cx="410" cy="85" r="7"/></g><path d="m110 65 150 80 150-60" stroke="#9dbdff" stroke-width="3"/></svg>
+                <span class="cover-bottom"><span class="cover-chip">Interactive visualization</span><span class="cover-open">Explore demo</span></span>
+              </button>
+              <div class="project-body"><div class="project-category">Artificial intelligence</div><h3><button type="button" data-project="neural">Neural playground</button></h3><p>A hands-on way to explore how layers and connections form a neural network.</p><div class="project-tags"><span>JavaScript</span><span>SVG</span><span>AI concepts</span></div></div>
+            </div>
+          </article>
+          <article class="col-md-6 project-item" data-category="web">
+            <div class="project-card">
+              <button type="button" class="project-cover cover-planner" data-project="planner" aria-label="Explore Study planner">
+                <span class="mini-window"><span class="mini-window-bar"><span class="mini-dots">● ● ●</span><span>My study space</span></span><span class="mini-planner"><span class="mini-sidebar"><span class="mini-avatar">s.</span><span class="sidebar-line wide"></span><span class="sidebar-line"></span><span class="sidebar-line"></span></span><span class="mini-tasks"><span class="mini-title">A little progress, every day.</span><span class="mini-task"><span class="mini-check checked">✓</span>Review Python notes<span class="mini-pill">Done</span></span><span class="mini-task"><span class="mini-check"></span>Build something useful</span><span class="mini-task"><span class="mini-check"></span>Explore a new idea</span><span class="mini-add">+ Add a new task</span></span></span></span>
+                <span class="cover-bottom"><span class="cover-chip">Browser-based app</span><span class="cover-open">Try the planner</span></span>
+              </button>
+              <div class="project-body"><div class="project-category">Web development</div><h3><button type="button" data-project="planner">Study planner</button></h3><p>Make space for focused work with a simple checklist that remembers your tasks.</p><div class="project-tags"><span>jQuery</span><span>Local storage</span><span>HTML & CSS</span></div></div>
+            </div>
+          </article>
+          <article class="col-md-6 project-item" data-category="data">
+            <div class="project-card">
+              <button type="button" class="project-cover cover-data" data-project="data" aria-label="Explore Data lens">
+                <span class="data-preview"><span class="data-preview-heading">A week, in focus.<span>Sample study sessions</span></span><span class="preview-chart"><span style="--bar:42%"></span><span style="--bar:68%"></span><span style="--bar:52%"></span><span style="--bar:88%"></span><span style="--bar:60%"></span><span style="--bar:100%"></span><span style="--bar:75%"></span></span><span class="preview-chart-days"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></span></span>
+                <span class="cover-bottom"><span class="cover-chip">Interactive data story</span><span class="cover-open">Explore the data</span></span>
+              </button>
+              <div class="project-body"><div class="project-category">Data analysis</div><h3><button type="button" data-project="data">Data lens</button></h3><p>Turn a small sample dataset into clear charts and useful descriptive statistics.</p><div class="project-tags"><span>JavaScript</span><span>Data visualization</span><span>Statistics</span></div></div>
+            </div>
+          </article>
+          <article class="col-md-6 project-item" data-category="web">
+            <div class="project-card">
+              <button type="button" class="project-cover cover-portfolio" data-project="portfolio" aria-label="Read about this portfolio">
+                <span class="portfolio-preview"><span class="portfolio-preview-nav"><span class="brand-mark">s.</span><span>Projects &nbsp; About &nbsp; Skills</span><span class="mini-sun">☼</span></span><span class="portfolio-preview-main"><span><span class="portfolio-preview-greeting">Hello, I’m Sultan</span><span class="portfolio-preview-heading">Thoughtful code.<br>Intelligent ideas.</span><span class="portfolio-preview-lines"></span><span class="portfolio-preview-cta">Explore my projects</span></span><span class="portfolio-preview-network">✦</span></span></span>
+                <span class="cover-bottom"><span class="cover-chip">You’re here</span><span class="cover-open">Behind the build</span></span>
+              </button>
+              <div class="project-body"><div class="project-category">Web development</div><h3><button type="button" data-project="portfolio">My personal portfolio</button></h3><p>A responsive home for my skills and ideas, with thoughtful little interactions.</p><div class="project-tags"><span>Bootstrap 5</span><span>jQuery</span><span>Responsive UI</span></div></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="about-section section-space" aria-labelledby="about-title">
+      <div class="container"><div class="row g-5">
+        <div class="col-lg-5"><p class="section-kicker">A little about me</p><h2 id="about-title">Always a student.<br>Always building.</h2><p class="about-lead">I’m Sultan Al Jabri, an artificial intelligence student based in Mukalla, Hadramout.</p><p class="muted-copy">I’m interested in machine learning, data analysis, and developing intelligent solutions. I’m looking for an internship where I can put what I learn into practice and grow alongside a team.</p><p class="muted-copy">Curiosity, analytical thinking, and a collaborative mindset shape how I approach a new problem.</p><div class="language-chips"><span>Arabic <small>Fluent</small></span><span>English <small>Very good</small></span></div></div>
+        <div class="col-lg-6 offset-lg-1"><h3 class="journey-title">My learning journey</h3><div class="learning-list">
+          <div class="learning-item"><div class="learning-symbol"><svg class="icon"><use href="#i-network"/></svg></div><div><h4>Generative artificial intelligence</h4><p>Al-Arab University</p><span>2025–2026</span></div></div>
+          <div class="learning-item"><div class="learning-symbol"><svg class="icon"><use href="#i-code"/></svg></div><div><h4>Web development with HTML & CSS</h4><p>Abaad Institute, Mukalla</p><span>2024–2025</span></div></div>
+          <div class="learning-item"><div class="learning-symbol"><span aria-hidden="true">✦</span></div><div><h4>One Million AI Prompt Experts</h4><p>Dubai Centre for Artificial Intelligence initiative</p><span>2025–2026</span></div></div>
+          <div class="learning-item"><div class="learning-symbol"><span aria-hidden="true">Aa</span></div><div><h4>English language training</h4><p>EMS Language Center, Malaysia</p><span>2023–2024</span></div></div>
+        </div></div>
+      </div></div>
+    </section>
+
+    <section id="skills" class="skills-section section-space" aria-labelledby="skills-title">
+      <div class="container"><div class="section-heading"><div><p class="section-kicker">My growing toolkit</p><h2 id="skills-title">Skills I put into practice.</h2></div><p class="section-description">A foundation in programming, a curiosity for data, and the willingness to keep learning.</p></div>
+        <div class="skill-row"><div class="skill-row-title"><span class="skill-icon"><svg class="icon"><use href="#i-code"/></svg></span><h3>Programming & web</h3></div><p>Building a foundation in code and creating clear, usable web interfaces.</p><div class="skill-chips"><span>Python</span><span>C#</span><span>HTML5</span><span>CSS3</span></div></div>
+        <div class="skill-row"><div class="skill-row-title"><span class="skill-icon"><svg class="icon"><use href="#i-chart"/></svg></span><h3>AI & data exploration</h3></div><p>Exploring notebooks, intelligent tools, and ways to make sense of data.</p><div class="skill-chips"><span>Jupyter Notebook</span><span>Generative AI training</span><span>Prompting</span></div></div>
+        <div class="skill-row"><div class="skill-row-title"><span class="skill-icon"><svg class="icon"><use href="#i-network"/></svg></span><h3>How I work</h3></div><p>Working thoughtfully with people, problems, and the time available.</p><div class="skill-chips"><span>Problem solving</span><span>Teamwork</span><span>Self learning</span><span>Communication</span></div></div>
+        <p class="currently-learning"><span>Exploring in this portfolio</span> JavaScript, jQuery, Bootstrap 5, and accessible interactions.</p>
+      </div>
+    </section>
+
+    <section id="contact" class="contact-section section-space" aria-labelledby="contact-title">
+      <div class="container"><div class="contact-shell"><div class="row g-5">
+        <div class="col-lg-5"><p class="section-kicker">Good things start with a conversation</p><h2 id="contact-title">Have an idea?<br>Let’s connect.</h2><p class="contact-copy">An internship, a learning opportunity, or a project to build together. I’d love to hear about it.</p><div class="contact-methods"><a href="mailto:sultanaljabriy733405721@gmail.com"><svg class="icon"><use href="#i-mail"/></svg><span>sultanaljabriy733405721@gmail.com</span></a><a href="tel:+967772196512"><svg class="icon"><use href="#i-phone"/></svg><span dir="ltr">+967 772 196 512</span></a><span><svg class="icon"><use href="#i-pin"/></svg>Mukalla, Hadramout, Yemen</span></div></div>
+        <div class="col-lg-6 offset-lg-1"><form id="contact-form" novalidate>
+          <div class="row g-3"><div class="col-sm-6 field-group"><label for="full-name">Your name <span aria-hidden="true">*</span></label><input type="text" class="form-control" id="full-name" name="name" placeholder="What should I call you?" required minlength="2" maxlength="80" autocomplete="name" aria-describedby="full-name-error"><p class="field-error" id="full-name-error"></p></div><div class="col-sm-6 field-group"><label for="email">Email address <span aria-hidden="true">*</span></label><input type="email" class="form-control" id="email" name="email" placeholder="you@example.com" required maxlength="254" autocomplete="email" aria-describedby="email-error"><p class="field-error" id="email-error"></p></div></div>
+          <div class="field-group"><label for="subject">What’s on your mind? <span aria-hidden="true">*</span></label><input type="text" class="form-control" id="subject" name="subject" placeholder="A project, an opportunity, a hello…" required minlength="3" maxlength="120" aria-describedby="subject-error"><p class="field-error" id="subject-error"></p></div>
+          <div class="field-group"><label for="message">Your message <span aria-hidden="true">*</span></label><textarea class="form-control" id="message" name="message" rows="4" placeholder="Tell me a little about it…" required minlength="20" maxlength="2000" aria-describedby="message-error message-count"></textarea><div class="message-help"><p class="field-error" id="message-error"></p><span id="message-count">0 / 2000</span></div></div>
+          <button class="button button-primary contact-submit" type="submit"><svg class="icon"><use href="#i-mail"/></svg>Prepare email</button><p class="form-note">Your email app handles sending. Nothing is submitted to a server.</p>
+          <div class="form-result" id="form-result" role="status" tabindex="-1" hidden><strong>Your email draft is ready.</strong><p>Open your email app to review and send your message.</p><a id="email-draft-link" class="button button-primary" href="mailto:sultanaljabriy733405721@gmail.com">Open email app</a></div>
+        </form></div>
+      </div></div></div>
+    </section>
+  </main>
+  <footer class="site-footer"><div class="container footer-inner"><a href="#home" class="brand"><span class="brand-mark">s.</span><span>Sultan Al Jabri.</span></a><p>Made with curiosity. Built to keep growing.</p><a href="#home" class="back-top">Back to top</a></div></footer>
+
+  <div class="modal" id="project-modal" tabindex="-1" aria-labelledby="modal-title" aria-hidden="true"><div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable"><div class="modal-content"><div class="modal-header"><div><p id="modal-category" class="project-category"></p><h2 class="modal-title" id="modal-title"></h2></div><button class="modal-close icon-button" type="button" data-bs-dismiss="modal" aria-label="Close project"><span aria-hidden="true">×</span></button></div><div class="modal-body"><p class="modal-description" id="modal-description"></p><div id="modal-demo"></div><div class="modal-tech" id="modal-tech"></div></div><div class="modal-footer"><span class="demo-note" id="demo-note"></span><button class="button button-secondary" type="button" data-bs-dismiss="modal">Back to projects</button></div></div></div></div>
+  <noscript><div class="noscript-message">Enable JavaScript to use project filtering, interactive demos, theme switching, and the contact form. You can contact Sultan through the email link above.</div></noscript>
+  <script src="assets/vendor/jquery.min.js"></script>
+  <script src="assets/vendor/bootstrap.bundle.min.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
